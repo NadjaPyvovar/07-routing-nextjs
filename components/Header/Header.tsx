@@ -13,7 +13,7 @@ export default function Header() {
             <Link href="/">Home</Link>
           </li>
           <li>
-            <Link href="/notes">Notes</Link>
+            <Link href="/notes/filter/all">Notes</Link>
           </li>
         </ul>
       </nav>
@@ -21,4 +21,5 @@ export default function Header() {
   );
 }
 
+// note: updating the Link, since /notes (the notes' list) does not exist any longer as a route => living now under /notes/filter/[...slug]
 

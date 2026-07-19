@@ -11,11 +11,13 @@ export const metadata: Metadata = {
   description: "Manage your personal notes with NoteHub",
 };
 
-// creating root layout component wrapping each page: 
+// creating root layout component wrapping each page; wiring modal slot: 
 export default function RootLayout({
   children,
+  modal, 
 }: Readonly<{
   children: React.ReactNode;
+  modal: React.ReactNode; 
 }>) {
   return (
     <html lang="en">
@@ -23,9 +25,12 @@ export default function RootLayout({
         <TanStackProvider>
           <Header />
           {children}
+          {modal}
           <Footer />
         </TanStackProvider>
       </body>
     </html>
   );
 }
+
+// note re. {modal}: placement of {modal} in JSX does not matter visually, as Modal component renders via createPortal(..., document.body), i.e. it always escapes to the very end of <body> regardless of where it is mounted in the tree 

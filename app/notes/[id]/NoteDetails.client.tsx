@@ -32,7 +32,7 @@ export default function NoteDetails() {
           <p className={css.tag}>{note.tag}</p>
           <p className={css.content}>{note.content}</p>
           <p className={css.date}>
-            Created: {new Date(note.createdAt).toLocaleString()}
+            Created: {new Date(note.createdAt).toLocaleString("en-GB")}
           </p>
         </div>
       </div>

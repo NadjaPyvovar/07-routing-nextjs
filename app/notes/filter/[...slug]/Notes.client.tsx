@@ -16,14 +16,18 @@ import css from "./Notes.module.css";
 
 const PER_PAGE = 12;
 
-export default function Notes() {
+interface NotesProps {
+  tag?: string;
+}
+
+export default function Notes({ tag }: NotesProps) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading, isError, isFetching } = useQuery({
-    queryKey: ["notes", page, search],
-    queryFn: () => fetchNotes({ page, perPage: PER_PAGE, search }),
+    queryKey: ["notes", page, search, tag],
+    queryFn: () => fetchNotes({ page, perPage: PER_PAGE, search, tag }),
     placeholderData: keepPreviousData,
     refetchOnMount: false,
   });
@@ -75,3 +79,4 @@ export default function Notes() {
     </div>
   );
 }
+

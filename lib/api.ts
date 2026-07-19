@@ -12,6 +12,7 @@ export interface FetchNotesParams {
   page?: number;
   perPage?: number;
   search?: string;
+  tag?: string; 
 }
 
 export interface FetchNotesResponse {
@@ -22,13 +23,14 @@ export interface FetchNotesResponse {
 export const fetchNotes = async (
   params: FetchNotesParams
 ): Promise<FetchNotesResponse> => {
-  const { page = 1, perPage = 12, search = "" } = params;
+  const { page = 1, perPage = 12, search = "", tag } = params;
 
   const response = await axios.get<FetchNotesResponse>("", {
     params: {
       page,
       perPage,
       ...(search.trim() !== "" && { search: search.trim() }),
+      ...(tag && {tag}),
     },
   });
 
@@ -57,3 +59,6 @@ export const fetchNoteById = async (noteId: string): Promise<Note> => {
   const response = await axios.get<Note>(`/${noteId}`);
   return response.data;
 };
+
+
+// note re.  ...(tag && {tag}) => the conditional spread is used because the backend docs say passing no tag returns all notes, and it does not recognized a literal "all" tag => when the filter is "All notes", tag must be absent from the request (not "all"); ...(tag && {tag}) only adds the tag key to the params object if tag is "true"
